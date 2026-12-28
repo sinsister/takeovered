@@ -1,0 +1,65 @@
+:root { color-scheme: dark; --green: #54ff85; }
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 44%, #0a2819, transparent 56%), #030705;
+  color: #eefcf1;
+  font-family: monospace;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(#77ffac35 0.8px, transparent 1px) center / 20px 20px;
+  mask-image: radial-gradient(ellipse, black, transparent 80%);
+  pointer-events: none;
+}
+header {
+  position: absolute;
+  inset: 26px 6vw auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: bold 12px monospace;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+b { color: var(--green); letter-spacing: -.12em; font-size: 19px }
+i { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green) }
+main { position: relative; text-align: center; padding: 82px 0 54px }
+.art {
+  width: min(74vw, 52svh, 420px);
+  margin: auto;
+  position: relative;
+  border-radius: 50%;
+  border: 1px solid #67ff9533;
+  box-shadow: 0 0 50px #35ff7709, inset 0 0 45px #35ff770a;
+}
+.art::before, .art::after {
+  content: "";
+  position: absolute;
+  inset: -3%;
+  border-radius: inherit;
+  background: repeating-conic-gradient(#62ff9255 0 .36deg, transparent .36deg 4deg);
+  mask-image: radial-gradient(closest-side, transparent 97%, black 97.5%);
+}
+.art::after {
+  inset: -1px;
+  background: conic-gradient(from 48deg, var(--green) 26deg, transparent 26deg 180deg, var(--green) 180deg 206deg, transparent 206deg);
+  mask-image: radial-gradient(closest-side, transparent 98.6%, black 99%);
+}
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+  filter: grayscale(1) invert(1) contrast(1.35) brightness(.65) sepia(1) saturate(6) hue-rotate(86deg) drop-shadow(0 0 8px #29ff6333);
+  mix-blend-mode: screen;
+}
+h1 { margin: clamp(32px, 5vh, 58px) 0 0; font: 500 clamp(18px, 6vw, 42px)/1.2 monospace; letter-spacing: -.055em }
+strong { color: var(--green); text-shadow: 0 0 22px #42ff7066 }
+h1::after { content: ''; display: inline-block; width: .44em; height: .09em; background: var(--green); margin-left: .13em }
